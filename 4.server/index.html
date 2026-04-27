@@ -1,0 +1,1523 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPIRE Server &mdash; SPIRE 中文手册 1.0.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=34088549"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="Server 配置" href="configuration.html" />
+    <link rel="prev" title="插件系统" href="../3.architecture/plugin-system.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            SPIRE 中文手册
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../1.overview/index.html">概述</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../1.overview/concepts.html">核心概念</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/concepts.html#spiffe">SPIFFE 标准</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/concepts.html#id2">关键术语</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/concepts.html#spiffe-id">SPIFFE ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/concepts.html#trust-domain">信任域（Trust Domain）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/concepts.html#svid-spiffe-verifiable-identity-document">SVID（SPIFFE Verifiable Identity Document）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/concepts.html#workload">工作负载（Workload）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/concepts.html#registration-entry">注册条目（Registration Entry）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/concepts.html#id3">架构概览</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/concepts.html#id4">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../1.overview/trust-model.html">信任模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/trust-model.html#id2">信任域</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id3">什么是信任域？</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id4">信任域配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/trust-model.html#trust-bundle">信任包（Trust Bundle）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id5">定义</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id6">信任包类型</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id7">信任包管理</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/trust-model.html#id8">证明机制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id9">节点证明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id10">工作负载证明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/trust-model.html#id11">联邦</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id12">概述</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/trust-model.html#id13">配置示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/trust-model.html#id14">安全考虑</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/trust-model.html#id15">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../1.overview/svid-types.html">SVID 类型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/svid-types.html#id1">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/svid-types.html#x-509-svid">X.509-SVID</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id2">定义</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id3">证书链</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id4">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id5">使用场景</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id6">示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/svid-types.html#jwt-svid">JWT-SVID</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id7">定义</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id8">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#jwt">JWT 声明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id9">使用场景</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id10">示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/svid-types.html#id11">比较</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/svid-types.html#id12">SVID 轮换</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id13">自动轮换</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../1.overview/svid-types.html#id14">轮换策略</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/svid-types.html#id15">最佳实践</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../1.overview/index.html#id2">简介</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../1.overview/index.html#id3">核心功能</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/index.html#id4">工作负载身份</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/index.html#id5">自动证明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.overview/index.html#id6">信任联邦</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../1.overview/index.html#id7">使用场景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../1.overview/index.html#id8">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2.getting-started/index.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/installation.html">安装指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/installation.html#id2">系统要求</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#id3">操作系统</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#id4">硬件要求</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/installation.html#linux">Linux 安装</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#id5">使用预编译包</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#id6">创建系统用户</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#systemd">配置 Systemd 服务</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/installation.html#kubernetes">Kubernetes 安装</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#helm">使用 Helm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#yaml">使用 YAML 清单</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/installation.html#docker">Docker 安装</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#docker-compose">Docker Compose 示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/installation.html#id7">验证安装</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#server">检查 Server 状态</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#agent">检查 Agent 状态</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/installation.html#id8">故障排除</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/installation.html#id9">常见问题</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/installation.html#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/quickstart.html">快速上手</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id2">场景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id3">步骤 1：准备配置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/quickstart.html#server">Server 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/quickstart.html#agent">Agent 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id4">步骤 2：启动 Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#join-token">步骤 3：生成 Join Token</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id5">步骤 4：启动 Agent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id6">步骤 5：创建注册条目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id7">步骤 6：验证</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/quickstart.html#svid">获取 SVID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/quickstart.html#id8">查看输出</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id9">完整脚本</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id10">常见问题</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/quickstart.html#agent-server">Agent 无法连接 Server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/quickstart.html#id11">工作负载无法获取 SVID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/quickstart.html#id12">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/first-workload.html">配置第一个工作负载</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/first-workload.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/first-workload.html#go">Go 应用程序</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#id3">安装依赖</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#x-509-svid">获取 X.509-SVID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#mtls">mTLS 服务端</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#id4">mTLS 客户端</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/first-workload.html#java">Java 应用程序</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#maven">Maven 依赖</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#svid">获取 SVID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/first-workload.html#spiffe-helper">spiffe-helper</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#id5">安装</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#id6">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#id7">运行</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/first-workload.html#envoy-sds">Envoy SDS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../2.getting-started/first-workload.html#envoy">Envoy 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/first-workload.html#id8">注册工作负载</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/first-workload.html#id9">最佳实践</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/index.html#id2">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/index.html#id3">前置条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/index.html#spire">获取 SPIRE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/index.html#id4">预编译版本</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/index.html#id5">容器镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.getting-started/index.html#id6">从源码构建</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/index.html#id7">快速验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.getting-started/index.html#id8">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../3.architecture/index.html">架构</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/components.html">核心组件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/components.html#spire-server">SPIRE Server</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id2">概述</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id3">启动流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id4">配置示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#api">API 服务</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/components.html#spire-agent">SPIRE Agent</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id5">概述</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id6">启动流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id7">配置示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#workload-api">Workload API</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/components.html#id8">数据存储</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id9">支持的后端</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id10">存储内容</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id11">配置示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/components.html#ca">CA 管理器</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id12">职责</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/components.html#id13">密钥类型</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/components.html#id14">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/data-flow.html">数据流</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#id3">节点证明流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#id4">工作负载证明流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#id5">注册条目同步</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id6">同步流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id7">事件驱动缓存</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#svid">SVID 生命周期</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id8">状态机</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id9">轮换时机</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#jwt-svid">JWT-SVID 流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#id10">信任包分发</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id11">本地信任包</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id12">联邦信任包</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#id13">性能考虑</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id14">缓存策略</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/data-flow.html#id15">优化建议</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/data-flow.html#id16">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/plugin-system.html">插件系统</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/plugin-system.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/plugin-system.html#id3">插件架构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/plugin-system.html#server">Server 插件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#datastore">DataStore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#keymanager">KeyManager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#nodeattestor">NodeAttestor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#upstreamauthority">UpstreamAuthority</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#bundlepublisher">BundlePublisher</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#notifier">Notifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/plugin-system.html#agent">Agent 插件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#id4">KeyManager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#id5">NodeAttestor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#workloadattestor">WorkloadAttestor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#svidstore">SVIDStore</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/plugin-system.html#id6">插件配置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#id7">基本结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#id8">多实例配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/plugin-system.html#id9">开发自定义插件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#grpc">gRPC 接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#id10">插件开发步骤</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../3.architecture/plugin-system.html#id11">示例框架</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/plugin-system.html#id12">最佳实践</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/index.html#id2">系统架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/index.html#id3">组件职责</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/index.html#id4">通信模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/index.html#server-agent">Server-Agent 通信</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.architecture/index.html#agent-workload">Agent-Workload 通信</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/index.html#id5">高可用性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.architecture/index.html#id6">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SPIRE Server</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Server 配置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id1">配置文件格式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id2">基本配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id3">完整配置示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id4">配置参数详解</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="configuration.html#id5">server 块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration.html#id6">密钥类型</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id7">环境变量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id8">配置验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id9">最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html">Server 命令行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id1">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id2">全局选项</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id3">服务命令</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#run">run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#validate">validate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#healthcheck">healthcheck</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id4">条目管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#entry-create">entry create</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#entry-show">entry show</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#entry-update">entry update</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#entry-delete">entry delete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#entry-count">entry count</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#token">Token 管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#token-generate">token generate</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#bundle">Bundle 管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#bundle-show">bundle show</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#bundle-set">bundle set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#bundle-list">bundle list</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#bundle-delete">bundle delete</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#agent">Agent 管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#agent-list">agent list</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#agent-show">agent show</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#agent-evict">agent evict</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#agent-ban">agent ban</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#agent-count">agent count</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id5">实用命令</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#x509-mint">x509 mint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#jwt-mint">jwt mint</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id6">输出格式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id7">脚本示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#id8">批量创建条目</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cli.html#id9">导出和导入条目</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">Server API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#id1">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#id2">认证和授权</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id3">认证方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id4">授权</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#entry-api">Entry API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id5">创建条目</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id6">列出条目</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id7">更新条目</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id8">删除条目</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#agent-api">Agent API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api.html#agent">列出 Agent</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#join-token">创建 Join Token</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id9">驱逐 Agent</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#bundle-api">Bundle API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api.html#bundle">获取本地 Bundle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#id10">设置联邦 Bundle</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#svid-api">SVID API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api.html#x-509-svid">颁发 X.509-SVID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#jwt-svid">颁发 JWT-SVID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#id11">连接示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api.html#unix-socket">通过 Unix Socket</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api.html#mtls">通过 mTLS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#id12">完整客户端示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#id13">错误处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#id14">参考资源</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">部署架构</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">单节点部署</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">高可用部署</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">核心功能</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">身份管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">注册条目管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">信任包管理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">快速启动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../5.agent/index.html">SPIRE Agent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/configuration.html">Agent 配置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id1">配置文件格式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id2">基本配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id3">完整配置示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id4">配置参数详解</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/configuration.html#id5">agent 块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/configuration.html#sds">SDS 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/configuration.html#id6">授权委托</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id7">插件配置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/configuration.html#nodeattestor">NodeAttestor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/configuration.html#keymanager">KeyManager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/configuration.html#workloadattestor">WorkloadAttestor</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id8">环境变量</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id9">Kubernetes 配置示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id10">最佳实践</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/configuration.html#id11">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/cli.html">Agent 命令行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/cli.html#id1">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/cli.html#id2">服务命令</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#run">run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#validate">validate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#healthcheck">healthcheck</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/cli.html#api">API 命令</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#api-fetch">api fetch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#api-watch">api watch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#api-validate-jwt">api validate jwt</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/cli.html#id3">实用示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#id4">调试工作负载证明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#id5">检查证书内容</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#mtls">测试 mTLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#svid">监控 SVID 轮换</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#jwt">JWT 验证测试</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/cli.html#id6">输出格式</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#x-509">X.509 获取输出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#id7">JWT 获取输出</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/cli.html#id8">故障排除</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/cli.html#id9">常见错误</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/cli.html#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/workload-api.html">Workload API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#id1">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#api">API 端点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#grpc">gRPC 服务定义</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#x-509">X.509 操作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#fetchx509svid">FetchX509SVID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#fetchx509bundles">FetchX509Bundles</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#jwt">JWT 操作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#fetchjwtsvid">FetchJWTSVID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#fetchjwtbundles">FetchJWTBundles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#validatejwtsvid">ValidateJWTSVID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#id2">监听更新</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#id3">X.509 更新监听</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#jwt-bundle">JWT Bundle 更新监听</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#tls">TLS 配置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#mtls">mTLS 服务端</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#id4">mTLS 客户端</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#id5">授权策略</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#spiffe-id">允许任意 SPIFFE ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#id6">允许特定 SPIFFE ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#id7">允许同一信任域</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../5.agent/workload-api.html#id8">自定义授权</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#id9">错误处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/workload-api.html#id10">最佳实践</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/index.html#id1">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/index.html#id2">架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/index.html#id3">核心功能</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/index.html#id4">节点证明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/index.html#id5">工作负载证明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/index.html#svid">SVID 缓存和轮换</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/index.html#id6">部署模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/index.html#daemonset-kubernetes">DaemonSet（Kubernetes）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.agent/index.html#systemd">Systemd 服务</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/index.html#id7">快速启动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.agent/index.html#id8">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../6.plugins/index.html">插件参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/node-attestors.html">节点证明器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#aws-iid">AWS IID</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#agent">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#server">Server 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#spiffe-id">生成的 SPIFFE ID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#gcp-iit">GCP IIT</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id3">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id4">Server 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#azure-msi">Azure MSI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id5">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id6">Server 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#kubernetes-psat">Kubernetes PSAT</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id7">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#agent-pod">Agent Pod 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id8">Server 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#kubernetes-sat">Kubernetes SAT</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id9">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id10">Server 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#join-token">Join Token</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id11">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id12">Server 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id13">使用方法</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#x509-pop">X509 POP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id14">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id15">Server 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#ssh-pop">SSH POP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id16">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/node-attestors.html#id17">Server 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/node-attestors.html#id18">选择建议</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/workload-attestors.html">工作负载证明器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#unix">Unix</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id3">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id4">生成的选择器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id5">注册条目示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#kubernetes">Kubernetes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id6">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id7">生成的选择器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id8">注册条目示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#kubelet">Kubelet 访问配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#docker">Docker</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id9">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id10">生成的选择器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id11">注册条目示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#systemd">Systemd</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id12">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id13">生成的选择器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/workload-attestors.html#id14">注册条目示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#id15">组合使用</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#id16">选择器匹配规则</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/workload-attestors.html#id17">最佳实践</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/key-managers.html">密钥管理器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#disk">Disk</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#server">Server 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#agent">Agent 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id3">安全建议</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#memory">Memory</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id4">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id5">使用场景</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#aws-kms">AWS KMS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id6">Server 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#iam">IAM 策略</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#kms">创建 KMS 密钥</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#gcp-cloud-kms">GCP Cloud KMS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id7">Server 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id8">IAM 权限</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id9">创建密钥环</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#azure-key-vault">Azure Key Vault</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id10">Server 配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id11">权限配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#id12">密钥轮换</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id13">轮换流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id14">配置轮换参数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#id15">备份和恢复</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#disk-keymanager">Disk KeyManager 备份</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/key-managers.html#id16">KMS 备份</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/key-managers.html#id17">选择建议</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/upstream-authorities.html">上游授权</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#disk">Disk</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id3">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#ca">创建 CA 证书</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#aws-pca">AWS PCA</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id4">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#iam">IAM 策略</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#pca">创建 PCA</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#hashicorp-vault">HashiCorp Vault</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id5">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#vault-pki">Vault PKI 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#spire">嵌套 SPIRE</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id6">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id7">架构示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#cert-manager">cert-manager</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id8">配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#clusterissuer">ClusterIssuer 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#ejbca">EJBCA</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id9">配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/upstream-authorities.html#id10">选择建议</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/index.html#id2">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/index.html#id3">插件类型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/index.html#server">Server 插件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/index.html#agent">Agent 插件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/index.html#id4">配置语法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/index.html#id5">插件选择指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/index.html#id6">云环境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/index.html#kubernetes">Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../6.plugins/index.html#id7">裸机/虚拟机</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../6.plugins/index.html#id8">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../7.development/index.html">开发指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/building.html">构建 SPIRE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id1">前置条件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#go">Go 版本</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id2">安装 Go</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id3">获取源码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#make">使用 Make 构建</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id4">基本构建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id5">构建特定目标</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id6">交叉编译</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id7">使用 Go 直接构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id8">构建容器镜像</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#docker">使用 Docker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id9">多阶段构建</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id10">开发构建</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id11">启用调试信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#race-detector">使用 Race Detector</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id12">生成代码</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#protocol-buffers">Protocol Buffers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#mocks">Mocks</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id13">依赖管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id14">更新依赖</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id15">检查依赖</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id16">清理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#id17">常见问题</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id18">构建失败：缺少依赖</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#cgo">CGO 相关问题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/building.html#id19">版本信息不正确</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/building.html#makefile">Makefile 目标</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/testing.html">测试指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id2">测试类型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id3">运行测试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id4">所有测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id5">特定包</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id6">集成测试</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id7">测试覆盖率</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id8">生成覆盖率报告</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id9">包级覆盖率</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id10">编写测试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id11">单元测试示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id12">表驱动测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#mocks">使用 Mocks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id13">使用测试夹具</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id14">测试工具</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#test-spiretest">test/spiretest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#test-fakes">test/fakes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#test-clock">test/clock</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id15">集成测试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id16">结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id17">运行集成测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id18">编写集成测试</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id19">调试测试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id20">详细输出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id21">特定测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id22">跳过缓存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#id23">超时</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#ci-cd">CI/CD 测试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#github-actions">GitHub Actions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/testing.html#ci">本地模拟 CI</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/testing.html#id24">最佳实践</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/contributing.html">贡献指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id2">欢迎贡献</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id3">贡献流程</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id4">1. 准备工作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id5">2. 创建分支</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id6">3. 开发</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id7">4. 提交</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#dco">5. DCO 签名</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#pr">6. 推送和创建 PR</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#pull-request">Pull Request 指南</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id8">PR 标题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id9">PR 描述</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id10">PR 检查清单</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id11">代码规范</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#go">Go 代码风格</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id12">代码检查</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id13">格式化</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id14">文档贡献</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id15">文档位置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id16">文档规范</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#issue">Issue 报告</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#bug">Bug 报告</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id17">功能请求</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id18">社区</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id19">沟通渠道</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id20">行为准则</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id21">审查流程</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id22">审查标准</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../7.development/contributing.html#id23">合并要求</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id24">发布流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/contributing.html#id25">获取帮助</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/index.html#id2">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/index.html#id3">开发环境要求</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/index.html#id4">系统要求</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../7.development/index.html#id5">可选工具</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/index.html#id6">快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/index.html#id7">项目结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/index.html#id8">开发工作流</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../7.development/index.html#id9">下一步</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">SPIRE 中文手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">SPIRE Server</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/4.server/index.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="spire-server">
+<h1>SPIRE Server<a class="headerlink" href="#spire-server" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Server 配置</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id1">配置文件格式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id2">基本配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id3">完整配置示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id4">配置参数详解</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id7">环境变量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id8">配置验证</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id9">最佳实践</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Server 命令行</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id1">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id2">全局选项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id3">服务命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id4">条目管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#token">Token 管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#bundle">Bundle 管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#agent">Agent 管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id5">实用命令</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id6">输出格式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id7">脚本示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#id10">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Server API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id1">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id2">认证和授权</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#entry-api">Entry API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#agent-api">Agent API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#bundle-api">Bundle API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#svid-api">SVID API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id11">连接示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id12">完整客户端示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id13">错误处理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#id14">参考资源</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<section id="id1">
+<h2>概述<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>SPIRE Server 是中央授权机构，负责：</p>
+<ul class="simple">
+<li><p>颁发和管理 X.509 和 JWT SVID</p></li>
+<li><p>维护注册条目</p></li>
+<li><p>存储信任包</p></li>
+<li><p>验证 Agent 节点证明</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>部署架构<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>单节点部署<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>适用于开发和测试环境：</p>
+<pre  class="mermaid">
+        graph TB
+    Server[SPIRE Server]
+    DB[(SQLite)]
+    Agent1[Agent 1]
+    Agent2[Agent 2]
+    
+    Server --&gt; DB
+    Agent1 --&gt; Server
+    Agent2 --&gt; Server
+    </pre></section>
+<section id="id4">
+<h3>高可用部署<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>适用于生产环境：</p>
+<pre  class="mermaid">
+        graph TB
+    LB[负载均衡器]
+    Server1[Server 1]
+    Server2[Server 2]
+    Server3[Server 3]
+    DB[(PostgreSQL)]
+    
+    LB --&gt; Server1
+    LB --&gt; Server2
+    LB --&gt; Server3
+    Server1 --&gt; DB
+    Server2 --&gt; DB
+    Server3 --&gt; DB
+    </pre></section>
+</section>
+<section id="id5">
+<h2>核心功能<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<h3>身份管理<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>为 Agent 和工作负载颁发 SVID</p></li>
+<li><p>自动轮换签名密钥</p></li>
+<li><p>管理 SVID 生命周期</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>注册条目管理<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>创建、更新、删除注册条目</p></li>
+<li><p>支持选择器和标签</p></li>
+<li><p>条目继承和层级结构</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>信任包管理<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>本地信任包维护</p></li>
+<li><p>联邦信任包同步</p></li>
+<li><p>信任包发布到外部系统</p></li>
+</ul>
+</section>
+</section>
+<section id="id9">
+<h2>快速启动<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 使用默认配置启动</span>
+spire-server<span class="w"> </span>run<span class="w"> </span>-config<span class="w"> </span>/path/to/server.conf
+
+<span class="c1"># 检查健康状态</span>
+spire-server<span class="w"> </span>healthcheck
+
+<span class="c1"># 查看日志</span>
+spire-server<span class="w"> </span>run<span class="w"> </span>-config<span class="w"> </span>/path/to/server.conf<span class="w"> </span>-logLevel<span class="w"> </span>DEBUG
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h2>下一步<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="configuration.html"><span class="doc">Server 配置</span></a> - 详细配置说明</p></li>
+<li><p><a class="reference internal" href="cli.html"><span class="doc">Server 命令行</span></a> - 命令行参考</p></li>
+<li><p><a class="reference internal" href="api.html"><span class="doc">Server API</span></a> - API 参考</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="../3.architecture/plugin-system.html" class="btn btn-neutral float-left" title="插件系统" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="configuration.html" class="btn btn-neutral float-right" title="Server 配置" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, SPIFFE/SPIRE 社区。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
